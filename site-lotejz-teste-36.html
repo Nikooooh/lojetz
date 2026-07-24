@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lojetz — ofertas todo dia</title>
+<meta name="description" content="Canal de ofertas: moda, presente e achadinho. Preço conferido na hora do post.">
+
+<!-- Open Graph: como o link aparece quando alguém compartilha -->
+<meta property="og:title" content="Lojetz — ofertas todo dia">
+<meta property="og:description" content="Moda, presente e achadinho. Preço conferido na hora do post.">
+<meta property="og:type" content="website">
+
+<!-- ============================================================
+     META PIXEL — cole seu ID em PIXEL_ID_AQUI e descomente.
+     É isso que permite retargetear quem clicou e não entrou.
+     ============================================================ -->
+<!--
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', 'PIXEL_ID_AQUI');
+fbq('track', 'PageView');
+</script>
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#0E1216;
+  --ink-2:#171C21;
+  --paper:#F3EDE6;
+  --mute:#8A8F94;
+
+  --lojetz:#FFB020;       /* marca: logo, nome, promoção */
+  --lojetz-claro:#FFD37A; /* contorno / tom secundário da marca */
+  --telegram:#2AABEE;     /* cor oficial do Telegram */
+  --whatsapp:#25D366;     /* cor oficial do WhatsApp */
+
+  --notch:20px;
+  --radius:6px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{-webkit-text-size-adjust:100%;}
+
+body{
+  background:var(--ink);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,176,32,.14), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 105%, rgba(42,171,238,.06), transparent 70%);
+  background-attachment:fixed;
+  color:var(--paper);
+  font-family:'DM Sans',system-ui,sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:40px 20px 32px;
+}
+
+.wrap{
+  width:100%;
+  max-width:440px;
+}
+
+/* ---------- cabeçalho ---------- */
+.head{
+  text-align:center;
+  margin-bottom:34px;
+}
+
+.avatar{
+  width:88px;
+  height:88px;
+  margin:0 auto 18px;
+  border-radius:50%;
+  background:var(--ink-2) url('data:image/webp;base64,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') center/cover;
+  border:1.5px solid rgba(255,176,32,.35);
+  box-shadow:0 10px 30px rgba(255,176,32,.16);
+}
+
+.brand{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(38px,11vw,52px);
+  line-height:.92;
+  letter-spacing:.01em;
+  text-transform:uppercase;
+}
+.brand span{color:var(--lojetz);}
+
+.handle{
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  color:var(--mute);
+  margin-top:10px;
+  letter-spacing:.06em;
+}
+
+.tagline{
+  font-size:15px;
+  line-height:1.5;
+  color:rgba(245,239,227,.78);
+  margin-top:14px;
+  max-width:300px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* ---------- cartões formato etiqueta ---------- */
+.stack{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.tag{
+  position:relative;
+  display:block;
+  text-decoration:none;
+  color:inherit;
+  background:var(--ink-2);
+  border:1px solid rgba(245,239,227,.10);
+  border-radius:var(--radius);
+  padding:20px 52px 20px 54px;
+  clip-path:polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+  transition:transform .22s cubic-bezier(.2,.8,.3,1), background .22s ease;
+  overflow:hidden;
+}
+
+/* faixa de cor à esquerda */
+.tag::before{
+  content:"";
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:6px;
+  background:var(--accent);
+}
+
+/* ilhó da etiqueta */
+.eyelet{
+  position:absolute;
+  left:26px;
+  top:50%;
+  transform:translateY(-50%);
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--ink);
+  border:1.5px solid rgba(245,239,227,.22);
+}
+
+.tag-label{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-family:'Anton',sans-serif;
+  font-size:22px;
+  line-height:1;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  color:var(--accent);
+}
+.tag-label svg{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+}
+
+.tag-sub{
+  font-size:13.5px;
+  line-height:1.4;
+  color:rgba(245,239,227,.66);
+  margin-top:6px;
+}
+
+.tag-meta{
+  font-family:'Space Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:.08em;
+  color:var(--mute);
+  margin-top:9px;
+  text-transform:uppercase;
+}
+
+.arrow{
+  position:absolute;
+  right:20px;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:'Space Mono',monospace;
+  font-size:17px;
+  color:var(--accent);
+  transition:transform .22s cubic-bezier(.2,.8,.3,1);
+}
+
+.flag{
+  position:absolute;
+  top:0;
+  right:var(--notch);
+  background:var(--accent);
+  color:var(--ink);
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  font-size:9px;
+  letter-spacing:.12em;
+  padding:4px 9px;
+  border-bottom-left-radius:4px;
+}
+
+/* estados */
+@media (hover:hover){
+  .tag:hover{
+    transform:translateX(5px);
+    background:#251E1A;
+  }
+  .tag:hover .arrow{transform:translateY(-50%) translateX(4px);}
+}
+.tag:active{transform:translateX(2px) scale(.995);}
+.tag:focus-visible{
+  outline:2px solid var(--lojetz);
+  outline-offset:3px;
+}
+
+/* destaque de promoção — só cor, sem movimento.
+   Deriva do --accent do próprio cartão, então funciona
+   em qualquer promoção futura só trocando a cor. */
+.tag.destaque{
+  background:color-mix(in srgb, var(--accent) 12%, var(--ink-2));
+  border-color:color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.tag.destaque .tag-sub{color:rgba(245,239,227,.80);}
+.tag.destaque .tag-meta{color:color-mix(in srgb, var(--accent) 65%, var(--mute));}
+
+@media (hover:hover){
+  .tag.destaque:hover{
+    background:color-mix(in srgb, var(--accent) 19%, var(--ink-2));
+  }
+}
+
+/* cores por cartão — Telegram e WhatsApp usam a cor oficial de
+   cada plataforma; cartões de promoção usam --lojetz (a marca).
+   Pra nova promoção, é só repetir a classe t-promo abaixo. */
+.t-tg{--accent:var(--telegram);}
+.t-wa{--accent:var(--whatsapp);}
+.t-promo{--accent:var(--lojetz);}
+
+/* ---------- picote de cupom ---------- */
+.perf{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:30px 0 20px;
+}
+.perf::before,.perf::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:repeating-linear-gradient(90deg,
+    rgba(245,239,227,.26) 0 5px, transparent 5px 11px);
+}
+.perf span{
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:.16em;
+  color:var(--mute);
+  text-transform:uppercase;
+}
+
+/* ---------- redes ---------- */
+.social{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+.social a{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:11px 8px;
+  border:1px solid rgba(243,237,230,.13);
+  border-radius:var(--radius);
+  text-decoration:none;
+  color:rgba(243,237,230,.68);
+  font-size:12.5px;
+  font-weight:500;
+  transition:border-color .2s ease,color .2s ease;
+}
+.social a svg{width:16px;height:16px;flex-shrink:0;}
+.social a:hover{
+  border-color:rgba(255,176,32,.45);
+  color:var(--lojetz);
+}
+.social a:focus-visible{
+  outline:2px solid var(--lojetz);
+  outline-offset:2px;
+}
+
+/* ---------- rodapé ---------- */
+.foot{
+  margin-top:34px;
+  text-align:center;
+  font-size:11px;
+  line-height:1.65;
+  color:rgba(139,128,120,.85);
+}
+.foot strong{
+  color:rgba(245,239,227,.55);
+  font-weight:500;
+}
+
+/* ---------- entrada ---------- */
+.rise{
+  opacity:0;
+  transform:translateY(14px);
+  animation:rise .5s cubic-bezier(.2,.8,.3,1) forwards;
+}
+@keyframes rise{to{opacity:1;transform:translateY(0);}}
+.d1{animation-delay:.05s}
+.d2{animation-delay:.12s}
+.d3{animation-delay:.19s}
+.d4{animation-delay:.26s}
+.d5{animation-delay:.33s}
+
+@media (prefers-reduced-motion:reduce){
+  .rise{animation:none;opacity:1;transform:none;}
+  .tag,.arrow,.social a{transition:none;}
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <header class="head rise d1">
+    <div class="avatar" role="img" aria-label="Logo Lojetz"></div>
+
+    <h1 class="brand">Loje<span>tz</span></h1>
+    <p class="handle">@lojetz</p>
+    <p class="tagline">Preço conferido antes de postar.</p>
+  </header>
+
+  <nav class="stack" aria-label="Canais">
+
+    <!-- ===== TELEGRAM ===== -->
+    <a class="tag t-tg rise d2"
+       href="https://t.me/+HbR14_Xu6k41NzJh?utm_source=bio&utm_medium=links&utm_campaign=telegram"
+       data-canal="telegram">
+      <span class="eyelet"></span>
+      <span class="tag-label">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.9 4.6 18.6 20c-.2 1.1-.9 1.4-1.9.9l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.3L18 6.2c.4-.4-.1-.6-.6-.2L7.5 12.4l-5.2-1.6c-1.1-.4-1.2-1.1.2-1.6L20.5 3c.9-.4 1.7.2 1.4 1.6Z"/>
+        </svg>
+        Telegram
+      </span>
+      <p class="tag-sub">Ofertas em primeira mão, com alerta na hora.</p>
+      <p class="tag-meta">3 a 5 ofertas por dia</p>
+      <span class="arrow">&rsaquo;</span>
+    </a>
+
+    <!-- ===== WHATSAPP ===== -->
+    <a class="tag t-wa rise d3"
+       href="https://whatsapp.com/channel/0029Vb8HbU077qVTJXwjpM0w?utm_source=bio&utm_medium=links&utm_campaign=whatsapp"
+       data-canal="whatsapp">
+      <span class="eyelet"></span>
+      <span class="tag-label">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.6-.6-2.9-1.3-4.8-4.2-4.9-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.2.1.4.2.5.3.1.2.1.9-.1 1.6Z"/>
+        </svg>
+        WhatsApp
+      </span>
+      <p class="tag-sub">As mesmas ofertas, direto no app que você já usa.</p>
+      <p class="tag-meta">3 a 5 ofertas por dia</p>
+      <span class="arrow">&rsaquo;</span>
+    </a>
+
+    <!-- ===== DESTAQUE SAZONAL — reutiliza t-promo pra qualquer campanha futura ===== -->
+    <a class="tag t-promo destaque rise d4"
+       href="https://whatsapp.com/channel/0029Vb8HbU077qVTJXwjpM0w?utm_source=bio&utm_medium=promo&utm_campaign=diadospais"
+       data-canal="diadospais">
+      <span class="eyelet"></span>
+      <span class="flag">09/08</span>
+      <span class="tag-label">Dia dos Pais</span>
+      <p class="tag-sub">Presente que não parece ter custado pouco.</p>
+      <p class="tag-meta">Seleção da semana</p>
+      <span class="arrow">&rsaquo;</span>
+    </a>
+
+  </nav>
+
+  <div class="perf rise d5"><span>também estou aqui</span></div>
+
+  <div class="social rise d5">
+    <a href="https://www.tiktok.com/@compra.certa.brasil">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M16.6 5.8a4.3 4.3 0 0 1-3.3-4.1h-3.4v14.6a2.6 2.6 0 1 1-1.9-2.5V10.4a6 6 0 1 0 5.3 6V9.5a7.6 7.6 0 0 0 4.4 1.4V7.5a4.3 4.3 0 0 1-1.1-1.7Z"/>
+      </svg>
+      TikTok
+    </a>
+    <a href="https://www.instagram.com/lojetz.br">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.2" cy="6.8" r="1"/>
+      </svg>
+      Instagram
+    </a>
+  </div>
+
+  <footer class="foot rise d5">
+    <p><strong>Alguns links são de afiliado.</strong><br>
+    Se você comprar, recebo comissão pela compra qualificada — sem mudar o preço pra você.</p>
+  </footer>
+
+</main>
+
+<script>
+// Dispara evento no Pixel quando alguém clica num canal.
+// É o que permite criar público de retargeting depois.
+document.querySelectorAll('[data-canal]').forEach(function(el){
+  el.addEventListener('click', function(){
+    if (typeof fbq === 'function') {
+      fbq('track', 'Lead', { content_name: el.dataset.canal });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
